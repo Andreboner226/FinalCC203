@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solesphere: Customer Support</title>
+
+    <style>
+ /* --- CSS STYLES (Copied from index.html for consistency) --- */
+        :root {
+            --primary: #FFD700; /* Gold */
+            --secondary: #6c757d;
+            --accent-red: #DC143C;
+            --light-bg: #f8f8f8;
+            --dark-bg: #1a1a1a;
+            --text-color: #e0e0e0;
+            --muted: #8c8c8c;
+            --border-color: #333333;
+            --card-bg: #282828;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header & Nav Styles */
+        .main-header {
+            background: linear-gradient(90deg, var(--dark-bg) 0%, #333 50%, var(--dark-bg) 100%);
+            color: var(--light-bg);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            text-align: center;
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s, background-color 0.3s;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--dark-bg);
+            background-color: var(--primary);
+        }
+        #auth-buttons button {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Support Page Specific Styles */
+        .support-section {
+            padding: 3rem 0;
+            text-align: center;
+        }
+        .support-section h2 {
+            font-size: 3rem;
+            color: var(--accent-red);
+            text-shadow: 0 0 8px rgba(220, 20, 60, 0.5);
+            margin-bottom: 1rem;
+        }
+        .support-section p {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+        }
+
+        /* Contact Form Styles */
+        .contact-form {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+
+        .submit-button {
+            width: 100%;
+            background-color: var(--accent-red);
+            color: var(--light-bg);
+            border: none;
+            padding: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+        .submit-button:hover {
+            background-color: #a0102e;
+            transform: translateY(-2px);
+        }
+
+        /* Message Modal Styles (Reusing from index.html) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2);
+            animation: fadeIn 0.3s;
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+        .modal-content h3 {
+             color: var(--primary);
+             font-size: 1.8rem;
+        }
+        .modal-actions button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            background-color: var(--accent-red);
+            color: var(--light-bg);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>SOLESPHERE</h1>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+          <div>
+                 <a href="/">Home</a>
+                 <a href="/collection">Sneakers</a>
+                 <a href="/sizing">Sizing Chart</a>
+                 <a href="/contact">Support</a>
+                 <a href="/about">Our Story</a>
+            </div>
+
+        </nav>
+    </div>
+
+    <main class="container">
+        <section class="support-section">
+            <h2>⚡ Solesphere Customer Support ⚡</h2>
+            <p>If you have any questions, order issues, or just want to reach out, please fill out the form below. We'll get back to you as soon as possible!</p>
+
+            <form class="contact-form" onsubmit="return submitSupportForm(event)">
+
+                <div class="form-group">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="topic">What is your Inquiry Topic?</label>
+                    <select id="topic" required>
+                        <option value="">-- Select a Topic --</option>
+                        <option value="order_issue">Order/Shipping Problem</option>
+                        <option value="product_question">Product Questions</option>
+                        <option value="returns">Returns & Exchanges</option>
+                        <option value="account_issue">Account & Login Issues</option>
+                        <option value="general">Other (General Inquiry)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">⚡ Send Message ⚡</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="messageModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Message</h3>
+            <p id="modalBody"></p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button onclick="closeMessageModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- MODAL FUNCTIONS (Simplified versions for support.html) ---
+
+        function showModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function closeMessageModal() {
+            closeModal('messageModal');
+        }
+
+        function showMessageModal(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').textContent = message;
+            showModal('messageModal');
+        }
+
+        // --- SUPPORT FORM LOGIC ---
+
+        function submitSupportForm(event) {
+            event.preventDefault(); // Stop the form from submitting normally (reloading page)
+
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const topic = document.getElementById('topic').value;
+            const message = document.getElementById('message').value;
+
+            // In a real system, you would use fetch() to send this data to a server here.
+
+            // For now, we show a success message:
+            showMessageModal(
+                "Message Sent! 📩",
+                `Thank you, ${name}! We have received your message regarding "${topic}". We will reply to your email (${email}) within 24 hours.`
+            );
+
+            // Clear the form fields
+            document.querySelector('.contact-form').reset();
+
+            return false; // Prevent default form submission
+        }
+    </script>
+
+</body>
+</html>

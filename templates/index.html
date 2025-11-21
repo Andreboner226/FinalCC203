@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solesphere: Electrified Footwear</title>
+
+    <style>
+/* --- CSS STYLES (See CSS Section Below) --- */
+        :root {
+            --primary: #FFD700; /* Gold for brand accent, highlights */
+            --secondary: #6c757d; /* Muted gray for secondary actions */
+            --accent-red: #DC143C; /* Crimson Red for danger/striking elements */
+            --success-color: #38c172; /* Green for success (still good for confirmation) */
+            --danger-color: var(--accent-red); /* Using accent red for danger */
+            --light-bg: #f8f8f8; /* Very light background for contrast */
+            --dark-bg: #1a1a1a; /* Deep Black for main background */
+            --text-color: #e0e0e0; /* Light gray for main text on dark background */
+            --muted: #8c8c8c; /* Slightly darker gray for muted text */
+            --border-color: #333333; /* Darker border for definition */
+            --card-bg: #282828; /* Darker gray for card backgrounds */
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .main-header {
+            background: linear-gradient(90deg, var(--dark-bg) 0%, #333 50%, var(--dark-bg) 100%);
+            color: var(--light-bg);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden; /* For lightning effect */
+        }
+        /* Lightning effect - Pseudo-element overlay */
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top left, transparent 20%, rgba(255, 215, 0, 0.1) 40%, transparent 60%),
+                        radial-gradient(circle at bottom right, transparent 20%, rgba(255, 0, 0, 0.1) 40%, transparent 60%);
+            animation: lightning-glow 4s infinite alternate; /* Animates the glow */
+            pointer-events: none; /* Allows clicks on content underneath */
+            z-index: 1; /* Above header background, below text */
+        }
+        @keyframes lightning-glow {
+            0% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+            100% { opacity: 0.5; transform: scale(1); }
+        }
+
+        .header-content {
+            position: relative; /* To keep text above lightning */
+            z-index: 2;
+            text-align: center;
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 3.5rem; /* Slightly larger */
+            text-transform: uppercase;
+            letter-spacing: 5px; /* More dramatic spacing */
+            font-weight: 900; /* Extra bold */
+            color: var(--primary); /* Gold title */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); /* Gold glow */
+        }
+        .header-content p {
+            margin: 0.5rem 0 0;
+            font-size: 1.3rem;
+            color: var(--accent-red); /* Red tagline */
+            font-weight: 500;
+            text-shadow: 0 0 5px rgba(220, 20, 60, 0.5); /* Red glow */
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s, background-color 0.3s;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--dark-bg); /* Text becomes dark on hover */
+            background-color: var(--primary); /* Gold background on hover */
+        }
+        #auth-buttons button {
+            background-color: var(--primary);
+            color: var(--dark-bg); /* Dark text on gold button */
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            transition: background-color 0.3s, transform 0.1s;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        #auth-buttons button:hover {
+            background-color: #ccac00; /* Darker gold on hover */
+            transform: translateY(-2px); /* More pronounced lift */
+        }
+        main {
+            display: flex;
+            gap: 20px;
+            padding-top: 2rem;
+        }
+        .product-catalogue {
+            flex: 3;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .product-catalogue h2 {
+            color: var(--primary); /* Gold heading */
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            grid-column: 1 / -1; /* Span across all columns */
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+        }
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 45%, rgba(255, 215, 0, 0.1) 50%, transparent 55%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease-out;
+            pointer-events: none;
+        }
+        .product-card:hover::before {
+            transform: translateX(100%);
+        }
+        .product-card:hover {
+            transform: translateY(-8px); /* More dramatic lift */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+            border-color: var(--primary); /* Gold border on hover */
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .product-card h3 {
+            margin: 0.5rem 0;
+            color: var(--primary); /* Gold product titles */
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .product-card p {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent-red); /* Red price */
+            margin-bottom: 1rem;
+            text-shadow: 0 0 3px rgba(220, 20, 60, 0.5);
+        }
+        .add-to-cart {
+            background-color: var(--accent-red); /* Red add to cart button */
+            color: var(--light-bg);
+            border: none;
+            padding: 0.8rem 1.8rem; /* Larger button */
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+        }
+        .add-to-cart:hover {
+            background-color: #a0102e; /* Darker red on hover */
+            transform: translateY(-2px);
+        }
+        aside#cart {
+            flex: 1;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            max-height: fit-content;
+            position: sticky;
+            top: 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+        aside#cart h2 {
+            margin-top: 0;
+            border-bottom: 3px solid var(--primary); /* Gold border */
+            padding-bottom: 0.75rem;
+            color: var(--primary); /* Gold heading */
+            font-size: 2rem;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+        #cart-items {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed var(--border-color);
+            font-size: 0.95rem;
+        }
+        .remove-item {
+            background-color: var(--accent-red); /* Red remove button */
+            color: var(--light-bg);
+            border: none;
+            width: 28px;
+            height: 28px;
+            line-height: 1;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .remove-item:hover {
+            background-color: #a0102e;
+        }
+        .border-t {
+            border-top: 2px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+        .border-t p {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.6rem; /* Larger total */
+            font-weight: bold;
+            color: var(--primary); /* Gold total price */
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+        .buy-now-button {
+            width: 100%;
+            background-color: var(--primary); /* Gold buy now button */
+            color: var(--dark-bg); /* Dark text on gold */
+            border: none;
+            padding: 1.2rem; /* Even larger button */
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 1rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        .buy-now-button:hover {
+            background-color: #ccac00;
+            transform: translateY(-2px);
+        }
+
+        /* Modal Styles */
+        /* ... (previous styles remain the same) ... */
+
+        /* Modal Styles */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.9); /* Darker, more striking overlay */
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--card-bg); /* Dark Gray Background */
+            color: var(--text-color);
+            padding: 30px;
+            border-radius: 12px; /* Slightly more rounded */
+            width: 90%;
+            max-width: 400px; /* Slimmer modals for focus */
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.2); /* Soft gold outer glow */
+            animation: fadeIn 0.3s;
+            border: 2px solid var(--primary); /* Gold border for modals */
+        }
+
+        /* Modal Headings */
+        .modal-content h2, .modal-content h3 {
+            color: var(--primary); /* Gold headings */
+            border-bottom: 2px solid var(--accent-red); /* Red separator line */
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Input Group Styling */
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary); /* Gold labels */
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            box-sizing: border-box;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background-color: var(--dark-bg); /* True Black input background */
+            color: var(--light-bg);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--primary); /* Gold glow on focus */
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.7);
+        }
+
+        /* Modal Action Buttons */
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end; /* Align buttons to the right */
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .modal-actions button {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: transform 0.1s, opacity 0.3s;
+        }
+
+        /* Primary Button (Log In / Sign Up) */
+        .modal-actions .primary {
+            background-color: var(--accent-red); /* Red Primary Action */
+            color: var(--light-bg);
+            box-shadow: 0 4px 10px rgba(220, 20, 60, 0.4);
+        }
+        .modal-actions .primary:hover {
+            background-color: #a0102e; /* Darker Red on hover */
+            transform: translateY(-2px);
+        }
+
+        /* Secondary Button (Close / Cancel) */
+        .modal-actions button:not(.primary) {
+            background-color: var(--secondary);
+            color: var(--light-bg);
+            opacity: 0.8;
+        }
+        .modal-actions button:not(.primary):hover {
+            opacity: 1;
+        }
+
+        /* ... (rest of the styles, including the product details modal and message modal, should be kept) ... */
+        #productDetailsModal img {
+            border: 2px solid var(--primary); /* Gold border for product image in modal */
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>SOLESPHERE</h1>
+            <p>Unleash Your Power. Step Into the Future.</p>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+            <div>
+                 <a href="/">Home</a>
+                 <a href="/collection">Sneakers</a>
+                 <a href="/sizing">Sizing Chart</a>
+                 <a href="/contact">Support</a>
+                 <a href="/about">Our Story</a>
+            </div>
+            <div id="auth-buttons" style="display: flex; align-items: center;">
+                </div>
+        </nav>
+    </div>
+
+    <main id="home" class="container">
+
+        <section class="product-catalogue">
+            <h2>⚡ Power Drops ⚡</h2>
+
+            <div class="product-card" data-id="JORDAN6-BLCKRED" data-name="Jordan 6 'Black Infrared'" data-price="13999" data-desc="The iconic retro silhouette worn by MJ during his first championship. Full leather upper with signature lace toggles.">
+
+                <img src="../static/images/black.jpg" height="528" width="828"/>
+                <h3>Jordan 6 'Black Infrared'</h3>
+                <p>₱13,999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('JORDAN6-BLCKRED', 'Jordan 6 Black Infrared', 13999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="ADIDAS-LOAFER-SAMBA" data-name="Black Loafers Samba" data-price="5450" data-desc="A sleek, black leather Loafer version of the classic indoor football shoe, perfect for casual smart wear.">
+
+                <img src="../static/images/samba.jpg" height="150" width="337"/>
+                <h3>Black Loafers Samba</h3>
+                <p>₱5,450</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('ADIDAS-LOAFER-SAMBA', 'Black Loafers Samba', 5450)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="VANS-POTATO-HIGH" data-name="Vans Potato High (Custom)" data-price="4999" data-desc="A custom, art-inspired high-top design from the Vans collection, featuring unique materials and bold colors.">
+
+                <img src="../static/images/vans.jpg" height="250" width="201"/>
+                <h3>Vans Potato High (Custom)</h3>
+                <p>₱4,999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('VANS-POTATO-HIGH', 'Vans Potato High (Custom)', 4999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="NIKE-AF1-WHITE" data-name="Nike Air Force 1 Low (White)" data-price="6999" data-desc="The timeless all-white AF1. A staple in street culture, featuring cushioned Air technology for all-day comfort.">
+
+                <img src="../static/images/air.jpg" height="186" width="271"/>
+                <h3>Nike Air Force 1 Low</h3>
+                <p>₱6,999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('NIKE-AF1-WHITE', 'Nike Air Force 1 Low (White)', 6999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="PUMA-SUEDE-CLASSIC" data-name="Puma Suede Classic (Red)" data-price="4200" data-desc="An iconic 60s basketball warm-up shoe. Features a full suede upper and thick rubber sole. Retro street style.">
+
+                <img src="../static/images/puma.jpg" height="259" width="194"/>
+                <h3>Puma Suede Classic</h3>
+                <p>₱4,200</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('PUMA-SUEDE-CLASSIC', 'Puma Suede Classic (Red)', 4200)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="NIKE-RUN-VAPOR" data-name="Nike VaporMax Flyknit 2" data-price="9899" data-desc="Next-generation running shoe with light, flexible Flyknit material and full-length visible Air sole unit.">
+
+                <img src="../static/images/vapor.jpg" height="185" width="273"/>
+                <h3>Nike VaporMax Flyknit 2</h3>
+                <p>₱9,899</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('NIKE-RUN-VAPOR', 'Nike VaporMax Flyknit 2', 9899)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="PUMA-RS-X" data-name="Puma RS-X Reinvention" data-price="5999" data-desc="Reimagined cushioning technology with a bold, chunky 80s aesthetic. Synthetic and mesh upper for breathability.">
+
+                <img src="../static/images/rs.jpg" height="225" width="225"/>
+                <h3>Puma RS-X Reinvention</h3>
+                <p>₱5,999</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('PUMA-RS-X', 'Puma RS-X Reinvention', 5999)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-id="VANS-SK8HI-BLACK" data-name="Vans Sk8-Hi Black/White" data-price="3800" data-desc="The legendary Vans lace-up high top, inspired by the classic Old Skool. Features padded collars for support.">
+
+                <img src="../static/images/sk8.jpg" height="251" width="201"/>
+                <h3>Vans Sk8-Hi</h3>
+                <p>₱3,800</p>
+                <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('VANS-SK8HI-BLACK', 'Vans Sk8-Hi Black/White', 3800)">Add to Cart</button>
+            </div>
+<div class="product-card" data-id="JORDAN1-CHICAGO" data-name="Air Jordan 1 'Chicago'" data-price="25000" data-desc="Ang pinakasikat nga sneaker sa tanang panahon. Ang orihinal nga kolor nga gisul-ob ni Michael Jordan sa iyang rookie year. Premium nga panit.">
+
+    <img src="../static/images/jordan1.jpg" height="259" width="194"/>
+    <h3>Air Jordan 1 'Chicago'</h3>
+    <p>₱25,000</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('JORDAN1-CHICAGO', 'Air Jordan 1 Chicago', 25000)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="YEEZY-350-ZEBRA" data-name="Yeezy Boost 350 V2 'Zebra'" data-price="18999" data-desc="Kanye West's iconic silhouette. Primeknit upper with the signature SPLY-350 lettering and comfortable full-length Boost midsole.">
+
+    <img src="../static/images/yezzy.jpg" height="176" width="286"/>
+    <h3>Yeezy 350 V2 'Zebra'</h3>
+    <p>₱18,999</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('YEEZY-350-ZEBRA', 'Yeezy 350 V2 Zebra', 18999)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="NIKE-DUNKLOW-PANDA" data-name="Nike Dunk Low 'Panda'" data-price="7999" data-desc="The classic two-tone black and white Dunk Low. A versatile, must-have staple in every modern sneaker rotation.">
+
+    <img src="../static/images/panda.jpg" height="190" width="266"/>
+    <h3>Nike Dunk Low 'Panda'</h3>
+    <p>₱7,999</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('NIKE-DUNKLOW-PANDA', 'Nike Dunk Low Panda', 7999)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="JORDAN4-THUNDER" data-name="Air Jordan 4 'Thunder'" data-price="21000" data-desc="A highly anticipated retro colorway featuring a black nubuck upper with bold Tour Yellow accents on the netting and midsole.">
+
+    <img src="../static/images/thuner.jpg" height="185" width="273"/>
+    <h3>Air Jordan 4 'Thunder'</h3>
+    <p>₱21,000</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('JORDAN4-THUNDER', 'Air Jordan 4 Thunder', 21000)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="NB-550-GRN" data-name="New Balance 550 'White/Green'" data-price="8500" data-desc="The popular 80s basketball shoe that made a massive comeback. Clean leather upper and retro design, a must-have for comfort and style.">
+
+    <img src="../static/images/balance.jpg" height="190" width="266"/>
+    <h3>NB 550 'White/Green'</h3>
+    <p>₱8,500</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('NB-550-GRN', 'New Balance 550 White/Green', 8500)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="ADIDAS-SAMBA-OG" data-name="Adidas Samba OG (Black/White)" data-price="5500" data-desc="The classic indoor soccer shoe that has become a global fashion icon, featuring a leather upper and signature T-toe design.">
+
+    <img src="../static/images/adidas.jpg" height="175" width="288"/>
+    <h3>Adidas Samba OG</h3>
+    <p>₱5,500</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('ADIDAS-SAMBA-OG', 'Adidas Samba OG', 5500)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="NIKE-AM1-RED" data-name="Nike Air Max 1 'University Red'" data-price="7500" data-desc="The shoe that started the Air revolution. Iconic design with a visible Air unit, this 'University Red' colorway is a timeless classic.">
+
+    <img src="../static/images/max.jpg" height="259" width="194"/>
+    <h3>Nike Air Max 1 'Red'</h3>
+    <p>₱7,500</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('NIKE-AM1-RED', 'Nike Air Max 1 Red', 7500)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="VANS-OLDSKOOL" data-name="Vans Old Skool" data-price="3900" data-desc="The classic skate shoe from Vans, featuring the signature sidestripe, durable canvas and suede uppers, and waffle outsole.">
+
+    <img src="../static/images/old.jpg" height="252" width="200"/>
+    <h3>Vans Old Skool</h3>
+    <p>₱3,900</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('VANS-OLDSKOOL', 'Vans Old Skool', 3900)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="PUMA-SUEDE" data-name="Puma Suede Classic" data-price="4200" data-desc="A true retro icon in hip-hop and breakdancing culture. Features a premium suede upper and comfortable fit.">
+
+    <img src="../static/images/suedes.jpg" height="2268" width="4032"/>
+    <h3>Puma Suede Classic</h3>
+    <p>₱4,200</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('PUMA-SUEDE', 'Puma Suede Classic', 4200)">Add to Cart</button>
+</div>
+
+<div class="product-card" data-id="ADIDAS-UB22" data-name="Adidas Ultraboost 22" data-price="10500" data-desc="The performance running shoe with incredible energy return. Features a Primeknit upper and full-length Boost midsole.">
+
+    <img src="../static/images/ultra.jpg" height="152" width="332"/>
+    <h3>Adidas Ultraboost 22</h3>
+    <p>₱10,500</p>
+    <button class="add-to-cart" onclick="event.stopPropagation(); addToCart('ADIDAS-UB22', 'Adidas Ultraboost 22', 10500)">Add to Cart</button>
+</div>
+
+        </section>
+
+        <aside id="cart">
+            <h2>⚡ Your Power Cart ⚡</h2>
+            <ul id="cart-items">
+                </ul>
+            <div class="border-t">
+                <p>
+                    ⚡ Charged Total:
+                    <span>₱<span id="total-price">0</span></span>
+                </p>
+                <button class="buy-now-button" onclick="openCheckoutModal()">⚡ Power Up Your Order ⚡</button>
+            </div>
+        </aside>
+    </main>
+
+    <div id="signupModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Join Solesphere ⚡</h2>
+            <div class="input-group">
+                <label for="signup-username">Preferred Nickname:</label>
+                <input type="text" id="signup-username">
+            </div>
+            <div class="input-group">
+                <label for="signup-email">Email:</label>
+                <input type="email" id="signup-email">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="signup-password">Password:</label>
+                <input type="password" id="signup-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitSignup()" class="primary">⚡ Register Now ⚡</button>
+                <button onclick="closeSignupModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Welcome Back, Solesphere!</h2>
+            <div class="input-group">
+                <label for="login-username">Username/Email:</label>
+                <input type="text" id="login-username">
+            </div>
+            <div class="input-group" style="margin-bottom: 1.5rem;">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password">
+            </div>
+            <div class="modal-actions">
+                <button onclick="submitLogin()" class="primary">⚡ Log In ⚡</button>
+                <button onclick="closeLoginModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Shipping & Payment Details</h2>
+            <form id="checkoutForm">
+                <h3 style="margin-top: 1rem; color: var(--primary); font-size: 1.25rem;">Delivery Information</h3>
+                <div class="input-group">
+                    <label for="shipping-name">Full Name:</label>
+                    <input type="text" id="shipping-name" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-address">Shipping Address:</label>
+                    <input type="text" id="shipping-address" required>
+                </div>
+                <div class="input-group">
+                    <label for="shipping-contact">Contact Number:</label>
+                    <input type="tel" id="shipping-contact" required pattern="[0-9]+">
+                </div>
+
+                <h3 style="margin-top: 1.5rem; color: var(--primary); font-size: 1.25rem;">Payment Method</h3>
+                <div class="input-group">
+                    <label for="payment-method">Method:</label>
+                    <select id="payment-method" required>
+                        <option value="">Select a method</option>
+                        <option value="cod">Cash on Delivery (COD)</option>
+                        <option value="gcash">GCash/Maya</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </div>
+            </form>
+
+            <div class="modal-actions">
+                <button onclick="closeCheckoutModal()">Cancel</button>
+                <button class="primary" onclick="submitCheckout()">⚡ Confirm Order ⚡</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="productDetailsModal" class="modal-overlay">
+        <div class="modal-content">
+            <img id="product-detail-img" src="" alt="Product Image">
+            <h3 id="product-detail-name">Product Name</h3>
+            <p style="color: var(--accent-red);">₱<span id="product-detail-price">0</span></p>
+            <p id="product-description" style="font-style: italic;"></p>
+            <div class="modal-actions" style="justify-content: space-between;">
+                <button id="detail-add-to-cart" class="primary" style="margin: 0; background-color: var(--accent-red); color: var(--light-bg); width: 60%;" onclick="closeProductDetailsModal()">⚡ Add to Cart & Close ⚡</button>
+                <button onclick="closeProductDetailsModal()" style="margin: 0; width: 30%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="messageModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="modalTitle">Message</h3>
+            <p id="modalBody"></p>
+            <div class="modal-actions" style="justify-content: center;">
+                <button onclick="closeMessageModal()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC (Updated for Multi-User System) ---
+        // Global State Variables
+        let cart = [];
+        let currentUser = null; // Stores details of the CURRENTLY logged-in user
+        let isLoggedIn = false;
+        let registeredUsers = {}; // NEW: Stores ALL signed up users { email: { username, password } }
+
+        // --- STATE MANAGEMENT FUNCTIONS (Using localStorage) ---
+        const USERS_COLLECTION_KEY = 'solesphere_registeredUsers'; // NEW KEY for all users
+        const USER_STORAGE_KEY = 'solesphere_currentUser';
+        const LOGIN_STATE_KEY = 'solesphere_isLoggedIn';
+        const CART_KEY = 'solesphere_cart';
+
+        function saveState() {
+            // Save the entire collection of registered users
+            localStorage.setItem(USERS_COLLECTION_KEY, JSON.stringify(registeredUsers));
+
+            // Save the currently logged in user and login state
+            if (currentUser) {
+                localStorage.setItem(USER_STORAGE_KEY, JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem(USER_STORAGE_KEY);
+            }
+            localStorage.setItem(LOGIN_STATE_KEY, isLoggedIn);
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        }
+
+        function loadState() {
+            // Load the collection of registered users
+            const storedUsers = localStorage.getItem(USERS_COLLECTION_KEY);
+            if (storedUsers) {
+                try {
+                    registeredUsers = JSON.parse(storedUsers);
+                } catch(e) {
+                    registeredUsers = {};
+                }
+            }
+
+            // Load current user and state
+            const storedUser = localStorage.getItem(USER_STORAGE_KEY);
+            const storedLoginState = localStorage.getItem(LOGIN_STATE_KEY);
+            const storedCart = localStorage.getItem(CART_KEY);
+
+            if (storedUser) {
+                currentUser = JSON.parse(storedUser);
+            } else {
+                currentUser = null;
+            }
+            isLoggedIn = storedLoginState === 'true';
+
+            if (storedCart) {
+                try {
+                     cart = JSON.parse(storedCart);
+                } catch(e) {
+                    cart = [];
+                }
+            }
+        }
+
+        // --- Utility Functions for Modals (No Change) ---
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function showMessage(title, message) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = message.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            showModal('messageModal');
+        }
+
+        function closeMessageModal() {
+            closeModal('messageModal');
+        }
+
+        // --- AUTH UI Management (No Change) ---
+        function updateAuthUI() {
+            const authButtonsContainer = document.getElementById('auth-buttons');
+            authButtonsContainer.innerHTML = '';
+
+            if (!currentUser) {
+                loadState();
+            }
+
+            if (isLoggedIn && currentUser) {
+                const welcomeSpan = document.createElement('span');
+                welcomeSpan.textContent = `Welcome, ${currentUser.username}!`;
+                welcomeSpan.style.color = 'var(--primary)';
+                welcomeSpan.style.marginRight = '1rem';
+                welcomeSpan.style.fontWeight = 'bold';
+
+                const logoutButton = document.createElement('button');
+                logoutButton.textContent = 'Log Out';
+                logoutButton.className = 'logout-button';
+                logoutButton.onclick = logout;
+
+                authButtonsContainer.appendChild(welcomeSpan);
+                authButtonsContainer.appendChild(logoutButton);
+            } else {
+                authButtonsContainer.innerHTML = `
+                    <button onclick="openLoginModal()" class="login">
+                        Log In
+                    </button>
+                    <button onclick="openSignupModal()" class="signup">
+                        Sign Up
+                    </button>
+                `;
+            }
+            saveState();
+        }
+
+        // --- SIGN UP MODAL FUNCTIONS (Updated) ---
+
+        function openSignupModal() {
+            loadState(); // Ensure we have the latest list of users
+
+            document.getElementById('signup-username').value = '';
+            document.getElementById('signup-email').value = '';
+            document.getElementById('signup-password').value = '';
+            showModal('signupModal');
+        }
+
+        function closeSignupModal() {
+            closeModal('signupModal');
+        }
+
+        function submitSignup() {
+            const username = document.getElementById('signup-username').value.trim();
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value;
+
+            if (!username || !email || !password) {
+                showMessage('Signup Error', 'Please fill out all fields.');
+                return;
+            }
+
+            if (registeredUsers[email]) {
+                 showMessage('Signup Error', `The email **${email}** is already registered. Please Log In.`);
+                 return;
+            }
+
+            // Add new user to the collection
+            registeredUsers[email] = { username: username, email: email, password: password };
+
+            showMessage('Welcome to Solesphere! ⚡', `Account for **${username}** created! You can now log in.`);
+            closeSignupModal();
+            saveState(); // Save the updated list of users
+        }
+
+        // --- LOG IN MODAL FUNCTIONS (Updated) ---
+
+        function openLoginModal() {
+            loadState();
+
+            if (Object.keys(registeredUsers).length === 0) {
+                 showMessage('Login Blocked', 'No accounts registered yet. Please **Sign Up** first!');
+                 return;
+            }
+
+            document.getElementById('login-username').value = '';
+            document.getElementById('login-password').value = '';
+            showModal('loginModal');
+        }
+
+        function closeLoginModal() {
+            closeModal('loginModal');
+        }
+
+        function submitLogin() {
+            const inputCredential = document.getElementById('login-username').value.trim();
+            const inputPassword = document.getElementById('login-password').value;
+
+            if (!inputCredential || !inputPassword) {
+                showMessage('Login Error', 'Please enter your credentials.');
+                return;
+            }
+
+            loadState();
+
+            // Find the user by checking email or username
+            const foundUserKey = Object.keys(registeredUsers).find(key =>
+                key === inputCredential || registeredUsers[key].username === inputCredential
+            );
+
+            if (foundUserKey) {
+                const user = registeredUsers[foundUserKey];
+
+                if (user.password === inputPassword) {
+                    isLoggedIn = true;
+                    currentUser = user; // Set the logged-in user
+                    showMessage('Login Successful! 🥳', `Welcome back, ${currentUser.username}! Time to choose your next step.`);
+                    closeLoginModal();
+                    updateAuthUI();
+                } else {
+                    showMessage('Login Failed', 'Incorrect password. Please try again.');
+                }
+            } else {
+                 showMessage('Login Failed', 'User not found. Check your username/email or Sign Up.');
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            let logoutUsername = currentUser ? currentUser.username : "Guest";
+            currentUser = null; // Clear current user
+            showMessage('Stepping Out!', `Goodbye, ${logoutUsername}. You are now logged out.`);
+            localStorage.removeItem(LOGIN_STATE_KEY);
+            localStorage.removeItem(USER_STORAGE_KEY);
+            updateAuthUI();
+        }
+
+        // --- PRODUCT DETAILS MODAL FUNCTIONS (No Change) ---
+
+        function openProductDetails(productCard) {
+            const id = productCard.getAttribute('data-id');
+            const name = productCard.getAttribute('data-name');
+            const price = parseInt(productCard.getAttribute('data-price'));
+            const desc = productCard.getAttribute('data-desc');
+            const img_tag = productCard.querySelector('img');
+            const img_src = img_tag ? img_tag.src : `https://via.placeholder.com/400x400?text=${name.replace(/\s/g, '+')}`;
+
+
+            document.getElementById('product-detail-img').src = img_src;
+            document.getElementById('product-detail-name').textContent = name;
+            document.getElementById('product-detail-price').textContent = price.toLocaleString();
+            document.getElementById('product-description').textContent = desc;
+
+            const detailButton = document.getElementById('detail-add-to-cart');
+            detailButton.onclick = function() {
+                addToCart(id, name, price);
+                closeProductDetailsModal();
+            };
+
+            showModal('productDetailsModal');
+        }
+
+        function closeProductDetailsModal() {
+            closeModal('productDetailsModal');
+        }
+
+        // --- CHECKOUT MODAL FUNCTIONS (No Change) ---
+
+        function openCheckoutModal() {
+            loadState();
+
+            if (cart.length === 0) {
+                showMessage('Checkout Blocked', 'Your cart is empty! Time to fill it up with fresh kicks.');
+                return;
+            }
+
+            if (!isLoggedIn) {
+                 showMessage('Checkout Blocked', 'Please **Log In** first to proceed with your order and shipping details.');
+                 return;
+            }
+
+            document.getElementById('checkoutForm').reset();
+            showModal('checkoutModal');
+        }
+
+        function closeCheckoutModal() {
+            closeModal('checkoutModal');
+        }
+
+       async function submitCheckout() {
+    const name = document.getElementById('shipping-name').value.trim();
+    const address = document.getElementById('shipping-address').value.trim();
+    const contact = document.getElementById('shipping-contact').value.trim();
+    const payment = document.getElementById('payment-method').value;
+
+    if (!name || !address || !contact || !payment) {
+        showMessage('Checkout Error', 'Please fill in all delivery and payment fields.');
+        return;
+    }
+
+    // SEND CART + USERNAME TO FLASK
+    const response = await fetch('/checkout', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            cart: cart,
+            username: currentUser ? currentUser.username : "anonymous"
+        })
+    });
+
+    let result = await response.json();
+
+    if (result.status === "success") {
+        showMessage("Order Confirmed! 🔥", "Your order has been successfully saved!");
+
+        // CLEAR CART AFTER SUCCESS
+        cart = [];
+        updateCart();
+        closeCheckoutModal();
+    } else {
+        showMessage("Checkout Failed", result.message);
+    }
+}
+
+
+        // --- E-commerce Logic (No Change) ---
+
+        function addToCart(id, name, price) {
+            const existingItem = cart.find(item => item.id === id);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+                showMessage('Item Added', `Quantity of **${name}** increased to x${existingItem.quantity}.`);
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+                showMessage('Item Added', `**${name}** added to your cart.`);
+            }
+
+            updateCart();
+        }
+
+        function removeItem(index) {
+            const removedItemName = cart[index].name;
+            if (cart[index].quantity > 1) {
+                cart[index].quantity -= 1;
+                showMessage('Item Updated', `Quantity of **${removedItemName}** reduced. Current quantity: ${cart[index].quantity}.`);
+            } else {
+                cart.splice(index, 1);
+                showMessage('Item Removed', `**${removedItemName}** was completely removed from the cart.`);
+            }
+
+            updateCart();
+        }
+
+        function updateCart() {
+            let cartList = document.getElementById('cart-items');
+            let totalPriceDisplay = document.getElementById('total-price');
+
+            cartList.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                let li = document.createElement('li');
+                li.style.color = 'var(--muted)';
+                li.style.fontSize = '0.875rem';
+                li.style.padding = '0.5rem';
+                li.style.textAlign = 'center';
+                li.textContent = "Your cart is empty. Time to lace up!";
+                cartList.appendChild(li);
+            } else {
+                cart.forEach((item, index) => {
+                    total += item.price * item.quantity;
+
+                    let li = document.createElement('li');
+                    li.className = 'cart-item';
+                    li.innerHTML = `
+                        <span>${item.quantity} x ${item.name}</span>
+                        <div>
+                            <span>₱${(item.price * item.quantity).toLocaleString()}</span>
+                            <button class="remove-item" onclick="removeItem(${index})">&times;</button>
+                        </div>
+                    `;
+                    cartList.appendChild(li);
+                });
+            }
+
+            totalPriceDisplay.textContent = total.toLocaleString();
+            saveState(); // Save cart state after every update
+        }
+
+        // --- Initialization (No Change) ---
+
+        window.onload = function() {
+            loadState();
+            updateAuthUI();
+            updateCart();
+        };
+
+    </script>
+</body>
+</html>

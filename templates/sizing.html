@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solesphere: Sizing Chart</title>
+
+    <style>
+ /* --- CSS STYLES (Consistency with the rest of the site) --- */
+        :root {
+            --primary: #FFD700; /* Gold */
+            --secondary: #6c757d;
+            --accent-red: #DC143C; /* Crimson Red */
+            --light-bg: #f8f8f8;
+            --dark-bg: #1a1a1a;
+            --text-color: #e0e0e0;
+            --muted: #8c8c8c;
+            --border-color: #333333;
+            --card-bg: #282828;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Header & Nav Styles */
+        .main-header {
+            background: linear-gradient(90deg, var(--dark-bg) 0%, #333 50%, var(--dark-bg) 100%);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+        .header-content h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            text-align: center;
+        }
+        .nav-container {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        .nav-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            display: inline-block;
+            transition: color 0.3s, background-color 0.3s;
+            font-weight: 500;
+        }
+        .nav-links a:hover, .nav-links .active-link {
+            color: var(--dark-bg);
+            background-color: var(--primary);
+        }
+        #auth-buttons button {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            margin-left: 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Sizing Page Specific Styles */
+        .sizing-section {
+            padding: 2rem 0 3rem;
+        }
+        .sizing-section h2 {
+            font-size: 2.5rem;
+            color: var(--accent-red);
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 5px rgba(220, 20, 60, 0.5);
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 0.5rem;
+        }
+        .sizing-section h3 {
+            color: var(--primary);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Table Styling */
+        .size-table-container {
+            overflow-x: auto;
+            margin-bottom: 3rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px; /* Ensures responsiveness on small screens */
+            background-color: var(--card-bg);
+        }
+        .size-table th, .size-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .size-table th {
+            background-color: var(--primary);
+            color: var(--dark-bg);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1rem;
+        }
+        .size-table tr:nth-child(even) {
+            background-color: #333333; /* Slightly darker row for contrast */
+        }
+        .size-table tr:hover {
+            background-color: #3a3a3a;
+        }
+
+        /* Measurement Guide */
+        .guide-box {
+            background-color: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 5px solid var(--accent-red);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 2rem;
+        }
+        .guide-box ol {
+            padding-left: 20px;
+            color: var(--text-color);
+        }
+        .guide-box li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        .guide-box strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <h1>SOLESPHERE</h1>
+        </div>
+    </header>
+
+    <div class="container nav-container">
+        <nav class="nav-links">
+           <div>
+                 <a href="/">Home</a>
+                 <a href="/collection">Sneakers</a>
+                 <a href="/sizing">Sizing Chart</a>
+                 <a href="/contact">Support</a>
+                 <a href="/about">Our Story</a>
+            </div>
+
+        </nav>
+    </div>
+
+    <main class="container sizing-section">
+
+        <h2>📏 Find Your Perfect Fit 👟</h2>
+
+        <div class="size-table-container">
+            <table class="size-table">
+                <thead>
+                    <tr>
+                        <th>US (Men's)</th>
+                        <th>US (Women's)</th>
+                        <th>UK Size</th>
+                        <th>EU Size</th>
+                        <th>CM (Foot Length)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>6.0</td><td>7.5</td><td>5.5</td><td>38.5</td><td>24.0</td></tr>
+                    <tr><td>6.5</td><td>8.0</td><td>6.0</td><td>39</td><td>24.5</td></tr>
+                    <tr><td>7.0</td><td>8.5</td><td>6.5</td><td>40</td><td>25.0</td></tr>
+                    <tr><td>7.5</td><td>9.0</td><td>7.0</td><td>40.5</td><td>25.5</td></tr>
+                    <tr><td>8.0</td><td>9.5</td><td>7.5</td><td>41</td><td>26.0</td></tr>
+                    <tr><td>8.5</td><td>10.0</td><td>8.0</td><td>42</td><td>26.5</td></tr>
+                    <tr><td>9.0</td><td>10.5</td><td>8.5</td><td>42.5</td><td>27.0</td></tr>
+                    <tr><td>9.5</td><td>11.0</td><td>9.0</td><td>43</td><td>27.5</td></tr>
+                    <tr><td>10.0</td><td>11.5</td><td>9.5</td><td>44</td><td>28.0</td></tr>
+                    <tr><td>10.5</td><td>12.0</td><td>10.0</td><td>44.5</td><td>28.5</td></tr>
+                    <tr><td>11.0</td><td>12.5</td><td>10.5</td><td>45</td><td>29.0</td></tr>
+                    <tr><td>11.5</td><td>13.0</td><td>11.0</td><td>46</td><td>29.5</td></tr>
+                    <tr><td>12.0</td><td>13.5</td><td>11.5</td><td>46.5</td><td>30.0</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="guide-box">
+            <h3>💡 Accurate Sizing Guide: How to Measure </h3>
+            <p>The correct measurement of your foot is the best way to get the right fit. Follow these steps:</p>
+            <ol>
+                <li><strong>Preparation:</strong> Put on the socks you intend to wear with the shoes. Prepare paper, a pencil, and a ruler/measuring tape.</li>
+                <li><strong>Tracing:</strong> Place your foot on the paper and stand straight, putting your weight on the foot. Use the pencil to trace around your foot. Ensure the pencil remains **vertical** (straight up and down).</li>
+                <li><strong>Measuring:</strong> Use the ruler to measure the **length** from the **longest toe** (usually the big toe) to the **edge of the heel**.</li>
+                <li><strong>Cross-Reference:</strong> Double-check your measurement in **centimeters (CM)**. Use the CM measurement in the table above to find your equivalent US/EU size.</li>
+                <li><strong>Tip:</strong> If your measurement falls between two sizes, it's generally best to choose the **larger size** (e.g., if you measure 26.3cm, take 26.5cm or US 8.5).</li>
+            </ol>
+            <p style="color: var(--accent-red); font-weight: bold; margin-top: 1rem;">**Note:** Sizing can vary slightly by brand (Nike, Adidas, Jordan, etc.). Use this table as a general conversion reference only.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>
